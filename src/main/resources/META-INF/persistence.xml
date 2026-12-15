@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"
+             version="2.2">
+    <!-- Unite utilisee par le GenericDAO (API JPA standard) -->
+    <persistence-unit name="defaultPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>org.example.entities.Categorie</class>
+        <class>org.example.entities.Produit</class>
+        <class>org.example.entities.Commande</class>
+        <class>org.example.entities.CommandeProduit</class>
+        <class>org.example.entities.User</class>
+        <class>org.example.entities.Client</class>
+        <class>org.example.entities.Fournisseur</class>
+        <properties>
+            <!-- MySQL (enonce) : com.mysql.cj.jdbc.Driver /
+                 jdbc:mysql://localhost:3306/gestion_commerciale?useSSL=false&amp;serverTimezone=UTC
+                 + dialect org.hibernate.dialect.MySQL8Dialect -->
+            <property name="javax.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="javax.persistence.jdbc.url"
+                      value="jdbc:h2:mem:gestion_commerciale;MODE=MySQL;DB_CLOSE_DELAY=-1"/>
+            <property name="javax.persistence.jdbc.user" value="sa"/>
+            <property name="javax.persistence.jdbc.password" value=""/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.jdbc.batch_size" value="20"/>
+        </properties>
+    </persistence-unit>
+</persistence>
